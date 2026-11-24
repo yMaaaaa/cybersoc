@@ -10,10 +10,26 @@ class AnalysteDAO{
     }
 
     public function findByLogin (string $login): ?Analyste {
-        if($login === null || $login != $login){
-            return -1;
+        // if($login === null || $login != $login){
+        //     return -1;
+        // } else {
+        //     return $login;
+        // }
+        $sql = "SELECT * FROM Analyste WHERE login=?";
+        $stmt=$this->pdo->prepare($sql);
+        $stmt->execute([$login]);
+        $ligne=$stmt->fetch();
+        if($ligne === false){
+            return null;
         } else {
-            return $login;
+            return new Analyste(
+                (int)$ligne['id'],
+                $ligne['nom'],
+                $ligne['prenom'],
+                $ligne['login'],
+                $ligne['password'],
+                $ligne['role']
+            );
         }
     }
 }

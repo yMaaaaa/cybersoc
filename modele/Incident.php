@@ -1,13 +1,14 @@
 <?php
 Class Incident {
-    private int $id;
+    private ?int $id;
     private string $titre;
     private string $categorie;
     private string $gravite;
     private string $dateDetection;
     private string $statut;
 
-    public function __construct(int $id, string $titre, string $categorie, string $gravite, string $dateDetection, string $statut){
+    public function __construct(?int $id, string $titre, string $categorie, string $gravite, string $dateDetection, string $statut){
+        $this->id = $id;
         $this->titre = $titre;
         $this->categorie = $categorie;
         $this->gravite = $gravite;
@@ -15,7 +16,7 @@ Class Incident {
         $this->statut = $statut;
     }
 
-    public function getId(): int {
+    public function getId(): ?int {
         return $this->id;
     }
 
@@ -40,10 +41,10 @@ Class Incident {
     }
 
     public function setStatut(string $statut){
-        $this->$statut = $statut;
+        $this->statut = $statut;
     }
 
-    public function setId(int $id){
-        $this->$id = $id;
+    public function setId(?int $id){
+        $this->id = $id;
     }
 }
