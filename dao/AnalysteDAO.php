@@ -6,7 +6,7 @@ class AnalysteDAO{
     private PDO $pdo;
 
     public function __construct(){
-        $this->pdo = Connexion::getPdo();
+        $this->pdo = Connexion::getConnexion();
     }
 
     public function findByLogin (string $login): ?Analyste {

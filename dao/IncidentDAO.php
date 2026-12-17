@@ -6,7 +6,7 @@ Class IncidentDAO {
     private PDO $pdo;
 
     public function __construct(){
-        $this->pdo = Connexion::getPdo();
+        $this->pdo = Connexion::getConnexion();
     }
 
     public function findAll(): array{
